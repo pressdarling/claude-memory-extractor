@@ -62,7 +62,7 @@ export class EmbeddingGenerator {
     embedding[323] = avgWordLength;
 
     // Fill remaining dimensions with sentence-level features
-    const sentences = normalizedText.split(/[.!?]+/);
+    const sentences = normalizedText.split(/[.!?]+/).filter(s => s.trim());
     for (let i = 0; i < Math.min(sentences.length, 60); i++) {
       const sentenceHash = this.simpleHash(sentences[i]);
       embedding[324 + i] = this.normalizeValue(sentenceHash);
