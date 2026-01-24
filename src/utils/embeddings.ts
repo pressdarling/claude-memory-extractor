@@ -13,7 +13,7 @@ export class EmbeddingGenerator {
    * @param text - The text to generate an embedding for
    * @returns A normalized embedding vector of length 384
    */
-  async generate(text: string): Promise<number[]> {
+  generate(text: string): number[] {
     if (!text || text.trim().length === 0) {
       // Return zero vector for empty text
       return new Array(this.embeddingDimension).fill(0);
