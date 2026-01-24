@@ -122,7 +122,7 @@ export class EmbeddingGenerator {
   }
 
   /**
-   * Normalize a value to the range [0, 1] using sigmoid-like function
+   * Normalize a value to the range [0, 1] using sine-based function
    * @param value - Value to normalize
    * @returns Normalized value
    */
