@@ -32,32 +32,32 @@ updates:
 
     # Group updates by type
     groups:
-      # Group patch updates (low risk, should be updated often)
-      - dependency-type: all
+      patch-updates: # Group patch updates (low risk, should be updated often)
+        dependency-type: all
         update-types:
           - "patch"
         patterns:
           - "*"
         minimum-change-semver: patch
 
-      # Group minor updates (medium risk)
-      - dependency-type: all
+      minor-updates: # Group minor updates (medium risk)
+        dependency-type: all
         update-types:
           - "minor"
         patterns:
           - "*"
         minimum-change-semver: minor
 
-      # Group major updates separately (breaking changes, high risk)
-      - dependency-type: all
+      major-updates: # Group major updates separately (breaking changes, high risk)
+        dependency-type: all
         update-types:
           - "major"
         patterns:
           - "*"
         minimum-change-semver: major
 
-      # Development dependencies - separate from production
-      - dependency-type: development
+      dev-dependencies: # Development dependencies - separate from production
+        dependency-type: development
         patterns:
           - "*"
 
