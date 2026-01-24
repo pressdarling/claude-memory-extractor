@@ -540,15 +540,12 @@ const agentPrompt = fs.readFileSync(agentPath, 'utf-8');
 const tempFile = `/tmp/claude-extraction-sessions/${sessionId}-chunk-${index}.txt`;
 fs.writeFileSync(tempFile, conversationText);
 
-// Invoke Claude CLI with agent prompt
+// Invoke Claude CLI with agent prompt and temp file
 const { stdout } = await execAsync(
-  `claude --model sonnet --print <<EOF
-${agentPrompt}
-
-# Conversation to analyze:
-
-${conversationText}
-EOF`
+  `claude --model sonnet --print \
+--allowed-tools "Write" \
+--add-dir "$(dirname ${agentPath})" \
+"${agentPath}" < "${tempFile}"`
 );
 ```
 
