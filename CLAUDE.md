@@ -106,7 +106,7 @@ claude-memory-extractor/
 │   │   ├── parser.ts            # JSONL session parsing
 │   │   ├── chunker.ts           # Conversation chunking
 │   │   ├── agent-extractor.ts   # Agent-based extraction
-│   │   └── llm-client.ts        # LLM client for screening/extraction
+│   │   └── llm-client.ts        # (planned) LLM client for screening/extraction
 │   ├── storage/
 │   │   ├── memory-writer.ts     # Memory file persistence
 │   │   └── vector-store.ts      # Vector storage (future)
