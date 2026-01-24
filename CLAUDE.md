@@ -105,7 +105,10 @@ claude-memory-extractor/
 │   ├── extraction/
 │   │   ├── parser.ts            # JSONL session parsing
 │   │   ├── chunker.ts           # Conversation chunking
-│   │   └── agent-extractor.ts   # Agent-based extraction
+│   │   ├── agent-extractor.ts   # Agent-based extraction
+│   │   └── llm-client.ts        # LLM client for screening/extraction
+│   ├── storage/
+│   │   └── memory-writer.ts     # Memory file persistence
 │   └── types/
 │       ├── index.ts             # Central type exports
 │       ├── session.ts           # Session/message types
@@ -119,6 +122,12 @@ claude-memory-extractor/
 │   └── experiments/             # Experimental results
 ├── tests/
 │   └── unit/                    # Unit tests
+│       ├── chunker.test.ts       # Session chunking
+│       ├── llm-client.test.ts    # LLM client interactions
+│       ├── memory-writer.test.ts # Memory persistence
+│       ├── parser.test.ts        # JSONL parsing
+│       ├── types.test.ts         # Type validation
+│       └── vector-store.test.ts  # Vector storage (future)
 ├── package.json                 # Dependencies and scripts
 ├── tsconfig.json               # TypeScript config (strict mode)
 └── README.md                   # User-facing documentation
