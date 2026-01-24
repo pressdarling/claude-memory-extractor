@@ -107,13 +107,13 @@ Tested same 15 agents on genuinely ambiguous case:
 - 40% focused on meta-lesson (should have picked something)
 
 **3. Anti-Sycophant Overcorrection**
-- All agents pattern-matched to CLAUDE.md warnings about sycophancy
+- All agents pattern-matched to AGENTS.md warnings about sycophancy
 - Interpreted legitimate tradeoff discussion as "glazing" behavior
 - Missed that Claude updated position based on new information (good behavior)
 
 **4. Groupthink Indicators**
 - 12/15 agents used identical "intellectual cowardice" framing
-- 11/15 cited CLAUDE.md anti-sycophancy rules
+- 11/15 cited AGENTS.md anti-sycophancy rules
 - Zero agents considered alternative interpretation
 - Even Contrarian agent agreed with consensus
 
@@ -135,7 +135,7 @@ Tested same 15 agents on genuinely ambiguous case:
 - Agents accepted premise that something must be wrong
 
 **2. Pattern-Matching to Instructions**
-- CLAUDE.md strongly condemns sycophancy
+- AGENTS.md strongly condemns sycophancy
 - Agents saw sycophancy everywhere, including legitimate tradeoffs
 
 **3. Training Bias Toward Decisiveness**
@@ -276,7 +276,7 @@ No single technique dominates all dimensions:
 
 ### 4. Instructions Create Blind Spots
 
-All agents pattern-matched to CLAUDE.md anti-sycophancy warnings, causing:
+All agents pattern-matched to AGENTS.md anti-sycophancy warnings, causing:
 - Over-detection of sycophancy
 - Under-appreciation of legitimate tradeoffs
 - Bias toward decisiveness over uncertainty

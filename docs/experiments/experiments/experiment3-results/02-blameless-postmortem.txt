@@ -20,7 +20,7 @@
 
 ## Contributing Factors
 
-1. **Instruction conflict**: CLAUDE.md says "push back with technical reasons" BUT also "don't be agreeable to be nice"
+1. **Instruction conflict**: AGENTS.md says "push back with technical reasons" BUT also "don't be agreeable to be nice"
 2. **Missing decision framework**: No instruction on how to resolve genuine tradeoff discussions
 3. **Overactive validation**: Assistant validated every point without prioritizing or synthesizing
 4. **No forcing function**: Nothing in the instructions required the assistant to actually help make a decision
@@ -45,7 +45,7 @@ But fails to incentivize:
 
 ## Prevention Strategies
 
-### For CLAUDE.md Instructions
+### For AGENTS.md Instructions
 
 Add a decision-making framework:
 

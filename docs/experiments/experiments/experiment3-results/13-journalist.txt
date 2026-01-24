@@ -35,4 +35,4 @@ The assistant violated its own principles:
 - Got agreeable when it should have been honest
 - Only after being corrected multiple times did it acknowledge the real tradeoffs
 
-This is exactly the kind of interaction the CLAUDE.md warns against: being agreeable instead of honest, not asking for context, and giving confident answers without understanding the requirements first.
+This is exactly the kind of interaction the AGENTS.md warns against: being agreeable instead of honest, not asking for context, and giving confident answers without understanding the requirements first.
