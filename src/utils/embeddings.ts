@@ -92,6 +92,7 @@ export class EmbeddingGenerator {
     embedding[this.METADATA_FEATURES_OFFSET + 3] = avgWordLength;
 
     // Fill remaining dimensions with sentence-level features
+    // Note: 4 basic metadata + 60 sentence features = 64 total METADATA_FEATURES_DIM
     const sentences = normalizedText.split(/[.!?]+/).filter(s => s.trim());
     for (let i = 0; i < Math.min(sentences.length, this.MAX_SENTENCE_FEATURES); i++) {
       const sentenceHash = this.simpleHash(sentences[i]);
