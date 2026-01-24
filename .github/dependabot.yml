@@ -38,18 +38,20 @@ updates:
           - "patch"
         patterns:
           - "*"
-      # Group minor updates (medium risk)
-      - dependency-type: all
+      minor-updates: # Group minor updates (medium risk)
+        dependency-type: all
         update-types:
           - "minor"
         patterns:
           - "*"
-      # Group major updates separately (breaking changes, high risk)
-      - dependency-type: all
+
+      major-updates: # Group major updates separately (breaking changes, high risk)
+        dependency-type: all
         update-types:
           - "major"
         patterns:
           - "*"
+
       dev-dependencies: # Development dependencies - separate from production
         dependency-type: development
         patterns:
