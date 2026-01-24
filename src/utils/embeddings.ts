@@ -47,7 +47,7 @@ export class EmbeddingGenerator {
     for (let i = 0; i < normalizedText.length - 2; i++) {
       const trigram = normalizedText.substring(i, i + 3);
       const dimension = 256 + (this.simpleHash(trigram) % 64);
-      embedding[dimension] = (embedding[dimension] || 0) + 0.1;
+      embedding[dimension] += 0.1;
     }
 
     // 4. Metadata features (final 64 dimensions)
