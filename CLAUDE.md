@@ -105,7 +105,7 @@ claude-memory-extractor/
 │   ├── extraction/
 │   │   ├── parser.ts            # JSONL session parsing
 │   │   ├── chunker.ts           # Conversation chunking
-│   │   ├── agent-extractor.ts   # Agent-based extraction
+│   │   └── agent-extractor.ts   # Agent-based extraction
 │   └── types/
 │       ├── index.ts             # Central type exports
 │       ├── session.ts           # Session/message types
