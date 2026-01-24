@@ -744,7 +744,7 @@ npm link
 - [ ] Build succeeds (`npm run build`)
 - [ ] ABOUTME comments added to new files
 - [ ] Documentation updated (README.md and/or CLAUDE.md)
-- [ ] `console.log` is only used for CLI output or temporary debugging; remove before merging or replace with the project's logging approach for persistent logs
+- [ ] Temporary `console.log` statements have been removed, and persistent logs use the project's logging approach.
 - [ ] Error handling is graceful
 - [ ] Paths use tilde expansion where appropriate
 
