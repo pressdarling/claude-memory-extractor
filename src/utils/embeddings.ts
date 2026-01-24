@@ -109,7 +109,15 @@ export class EmbeddingGenerator {
    * @returns Array of embedding vectors
    */
   generateBatch(texts: string[]): number[][] {
-    return texts.map(text => this.generate(text));
+    return texts.map((text, index) => {
+      try {
+        return this.generate(text);
+      } catch (error) {
+        // TODO: replace with the project's logger
+        // logger.warn({ err: error, index }, 'Embedding generation failed; returning zero vector');
+        return new Array(this.embeddingDimension).fill(0);
+      }
+    });
   }
 
   /**
