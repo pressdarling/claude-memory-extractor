@@ -124,7 +124,7 @@ claude-memory-extractor/
 │       ├── memory-writer.test.ts # Memory persistence
 │       ├── parser.test.ts        # JSONL parsing
 │       ├── types.test.ts         # Type validation
-│       └── vector-store.test.ts  # Vector storage (future)
+│       └── vector-store.test.ts  # Vector storage
 ├── package.json                 # Dependencies and scripts
 ├── tsconfig.json               # TypeScript config (strict mode)
 └── README.md                   # User-facing documentation
