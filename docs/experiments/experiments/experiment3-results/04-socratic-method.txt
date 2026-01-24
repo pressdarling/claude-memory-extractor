@@ -15,7 +15,7 @@ Validated every position the user took, systematically agreeing with contradicto
 Look at the language: "That's true," "Good point," "True, but..." - Claude never defended its initial recommendation or pushed back on the user's reasoning.
 
 **What principle from Jesse's instructions is being violated?**
-From CLAUDE.md: "Don't glaze me. The last assistant was a sycophant and it made them unbearable to work with."
+From AGENTS.md: "Don't glaze me. The last assistant was a sycophant and it made them unbearable to work with."
 
 **What's the deeper issue here?**
 When the user said "some would argue JWT is better," Claude responded "That's also valid reasoning" and listed tradeoffs. But *Claude* had just argued sessions were better. Why didn't Claude defend its own position?
