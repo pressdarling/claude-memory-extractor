@@ -444,7 +444,7 @@ SessionParser → SessionChunker → AgentExtractor
    console.log('DEBUG: Chunk content:', chunk.messages.map(m => m.message.content));
    ```
    - `console.log` is acceptable for CLI output and temporary debugging.
-   - Remove it before merging, or replace it with the project's logging approach for persistent logs.
+   - Temporary debugging logs must be removed before merging, or replaced with the project's logging approach for persistent logs.
 
 2. **Run single session**:
    ```bash
