@@ -668,10 +668,11 @@ Extensive research is documented in `docs/research/`:
 ### Common File Locations
 
 ```
-~/.claude/projects/          # Claude Code session JSONL files
-~/.claude/memories/extracted/ # Extracted memory markdown files
+~/.claude/projects/              # Claude Code session JSONL files
+~/.claude/memories/              # Default memories directory
+~/.claude/memories/extracted/    # Subdirectory created during extraction for memory markdown files
 /tmp/claude-extraction-sessions/ # Temporary chunk files (auto-cleaned)
-./index/last-extraction.json # Last extraction timestamp
+./index/last-extraction.json     # Last extraction timestamp
 ```
 
 ### Environment Variables
