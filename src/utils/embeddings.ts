@@ -6,6 +6,36 @@
 export class EmbeddingGenerator {
   private readonly embeddingDimension: number = 384;
 
+  // Dimension allocation constants
+  private readonly CHAR_FEATURES_DIM = 128;
+  private readonly WORD_FEATURES_DIM = 128;
+  private readonly NGRAM_FEATURES_DIM = 64;
+  private readonly METADATA_FEATURES_DIM = 64;
+
+  // Feature offset constants
+  private readonly CHAR_FEATURES_OFFSET = 0;
+  private readonly WORD_FEATURES_OFFSET = this.CHAR_FEATURES_DIM;
+  private readonly NGRAM_FEATURES_OFFSET = this.WORD_FEATURES_OFFSET + this.WORD_FEATURES_DIM;
+  private readonly METADATA_FEATURES_OFFSET = this.NGRAM_FEATURES_OFFSET + this.NGRAM_FEATURES_DIM;
+
+  // Normalization constants
+  private readonly MAX_TEXT_LENGTH_NORMALIZATION = 1000;
+  private readonly MAX_WORD_COUNT_NORMALIZATION = 100;
+  private readonly AVG_WORD_LENGTH_DIVISOR = 20;
+  private readonly NGRAM_WEIGHT = 0.1;
+  private readonly MAX_SENTENCE_FEATURES = 60;
+
+  constructor() {
+    // Validate that dimension allocations match the total embedding dimension
+    const totalDimensions = this.CHAR_FEATURES_DIM + this.WORD_FEATURES_DIM + 
+                           this.NGRAM_FEATURES_DIM + this.METADATA_FEATURES_DIM;
+    if (totalDimensions !== this.embeddingDimension) {
+      throw new Error(
+        `Dimension mismatch: allocated ${totalDimensions} but embeddingDimension is ${this.embeddingDimension}`
+      );
+    }
+  }
+
   /**
    * Generate a deterministic embedding vector for the given text.
    * Uses a combination of character-based hashing and word frequency analysis.
@@ -28,44 +58,44 @@ export class EmbeddingGenerator {
 
     // Generate embedding using multiple strategies for better distribution
 
-    // 1. Character-level features (first 128 dimensions)
-    for (let i = 0; i < 128; i++) {
+    // 1. Character-level features (first CHAR_FEATURES_DIM dimensions)
+    for (let i = 0; i < this.CHAR_FEATURES_DIM; i++) {
       const charIndex = i % normalizedText.length;
       const char = normalizedText.charCodeAt(charIndex);
       const hash = this.simpleHash(char.toString() + i.toString());
-      embedding[i] = this.normalizeValue(hash);
+      embedding[this.CHAR_FEATURES_OFFSET + i] = this.normalizeValue(hash);
     }
 
-    // 2. Word-level features (next 128 dimensions)
+    // 2. Word-level features (next WORD_FEATURES_DIM dimensions)
     words.forEach((word) => {
-      const dimension = 128 + (this.simpleHash(word) % 128);
+      const dimension = this.WORD_FEATURES_OFFSET + (this.simpleHash(word) % this.WORD_FEATURES_DIM);
       const weight = 1.0 / Math.sqrt(words.length); // TF-IDF-like weighting
       embedding[dimension] += weight;
     });
 
-    // 3. N-gram features (next 64 dimensions)
+    // 3. N-gram features (next NGRAM_FEATURES_DIM dimensions)
     for (let i = 0; i < normalizedText.length - 2; i++) {
       const trigram = normalizedText.substring(i, i + 3);
-      const dimension = 256 + (this.simpleHash(trigram) % 64);
-      embedding[dimension] += 0.1;
+      const dimension = this.NGRAM_FEATURES_OFFSET + (this.simpleHash(trigram) % this.NGRAM_FEATURES_DIM);
+      embedding[dimension] += this.NGRAM_WEIGHT;
     }
 
-    // 4. Metadata features (final 64 dimensions)
-    const textLength = Math.min(normalizedText.length / 1000, 1.0); // Normalized length
-    const wordCount = Math.min(words.length / 100, 1.0); // Normalized word count
+    // 4. Metadata features (final METADATA_FEATURES_DIM dimensions)
+    const textLength = Math.min(normalizedText.length / this.MAX_TEXT_LENGTH_NORMALIZATION, 1.0); // Normalized length
+    const wordCount = Math.min(words.length / this.MAX_WORD_COUNT_NORMALIZATION, 1.0); // Normalized word count
     const uniqueWordRatio = wordSet.size / Math.max(words.length, 1);
-    const avgWordLength = words.reduce((sum, w) => sum + w.length, 0) / Math.max(words.length, 1) / 20;
+    const avgWordLength = words.reduce((sum, w) => sum + w.length, 0) / Math.max(words.length, 1) / this.AVG_WORD_LENGTH_DIVISOR;
 
-    embedding[320] = textLength;
-    embedding[321] = wordCount;
-    embedding[322] = uniqueWordRatio;
-    embedding[323] = avgWordLength;
+    embedding[this.METADATA_FEATURES_OFFSET] = textLength;
+    embedding[this.METADATA_FEATURES_OFFSET + 1] = wordCount;
+    embedding[this.METADATA_FEATURES_OFFSET + 2] = uniqueWordRatio;
+    embedding[this.METADATA_FEATURES_OFFSET + 3] = avgWordLength;
 
     // Fill remaining dimensions with sentence-level features
     const sentences = normalizedText.split(/[.!?]+/).filter(s => s.trim());
-    for (let i = 0; i < Math.min(sentences.length, 60); i++) {
+    for (let i = 0; i < Math.min(sentences.length, this.MAX_SENTENCE_FEATURES); i++) {
       const sentenceHash = this.simpleHash(sentences[i]);
-      embedding[324 + i] = this.normalizeValue(sentenceHash);
+      embedding[this.METADATA_FEATURES_OFFSET + 4 + i] = this.normalizeValue(sentenceHash);
     }
 
     // Normalize the entire vector to unit length
