@@ -40,7 +40,7 @@ export class EmbeddingGenerator {
     words.forEach((word) => {
       const dimension = 128 + (this.simpleHash(word) % 128);
       const weight = 1.0 / Math.sqrt(words.length); // TF-IDF-like weighting
-      embedding[dimension] = (embedding[dimension] || 0) + weight;
+      embedding[dimension] += weight;
     });
 
     // 3. N-gram features (next 64 dimensions)
