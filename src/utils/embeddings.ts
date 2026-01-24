@@ -122,12 +122,13 @@ export class EmbeddingGenerator {
   }
 
   /**
-   * Normalize a value to the range [0, 1] using sine-based function
+   * Normalize a value to the range [0, 1].
    * @param value - Value to normalize
    * @returns Normalized value
    */
   private normalizeValue(value: number): number {
-    return Math.sin((value % 1000) / 1000 * Math.PI) * 0.5 + 0.5;
+    // This provides a more uniform distribution than the previous sin-based function.
+    return (value % 1001) / 1000;
   }
 
   /**
