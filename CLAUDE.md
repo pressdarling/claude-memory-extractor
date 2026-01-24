@@ -249,8 +249,8 @@ npm run lint          # ESLint
 Development happens on feature branches prefixed with `claude/`:
 
 ```bash
-# Current branch naming pattern
-claude/claude-md-micehrq488x19vot-01BKYsetFNNpncNuYry7jsp7
+# Example branch naming pattern
+claude/feature-xyz-[session-id]
 ```
 
 **Important**: All pushes must go to branches starting with `claude/` and ending with matching session ID, otherwise push will fail with 403.
