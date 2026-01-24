@@ -126,7 +126,7 @@ claude-memory-extractor/
 
 ### File Naming Conventions
 
-- **TypeScript files**: kebab-case (`session-parser.ts`)
+- **TypeScript files**: follow existing naming patterns (`parser.ts`, `chunker.ts`, `agent-extractor.ts`)
 - **Type definitions**: Organized by domain (`session.ts`, `memory.ts`)
 - **Agent prompts**: descriptive names (`multi-dimensional-extractor.md`)
 - **Documentation**: organized by purpose (`research/`, `guides/`, `experiments/`)
@@ -222,8 +222,8 @@ Then performs **epistemic humility check**:
 
 ```bash
 # Clone and install
-git clone https://github.com/obra/claude-memory.git
-cd claude-memory
+git clone https://github.com/obra/claude-memory-extractor.git
+cd claude-memory-extractor
 npm install
 
 # Build TypeScript
