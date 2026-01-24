@@ -77,8 +77,8 @@ export class EmbeddingGenerator {
    * @param texts - Array of texts to generate embeddings for
    * @returns Array of embedding vectors
    */
-  async generateBatch(texts: string[]): Promise<number[][]> {
-    return Promise.all(texts.map(text => this.generate(text)));
+  generateBatch(texts: string[]): number[][] {
+    return texts.map(text => this.generate(text));
   }
 
   /**
