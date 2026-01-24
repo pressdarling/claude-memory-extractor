@@ -32,7 +32,7 @@ updates:
 
     # Group updates by type
     groups:
-      patch-updates: # Group patch updates (low risk, should be updated often)
+      patch-updates:  # Group patch updates (low risk, should be updated often)
         dependency-type: all
         update-types:
           - "patch"
