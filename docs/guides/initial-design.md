@@ -332,7 +332,7 @@ reinforcement_history:
     delta: +0.1
 ```
 
-**Additional Instruction in CLAUDE.md:**
+**Additional Instruction in AGENTS.md:**
 ```
 If a memory was useful in helping you make a decision or avoid a
 mistake, mention it: "Memory mem-2025-09-26-001 was useful here"

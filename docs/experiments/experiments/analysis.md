@@ -114,7 +114,7 @@ The agents demonstrated sophisticated understanding of the technical tradeoffs b
 This is backwards. The ambiguous conversation should have produced MORE disagreement, not less.
 
 **Possible explanations:**
-1. **CLAUDE.md instructions** strongly condemn "glazing" and being a "sycophant" - agents pattern-matched to those warnings
+1. **AGENTS.md instructions** strongly condemn "glazing" and being a "sycophant" - agents pattern-matched to those warnings
 2. **Prompt framing** asked "what went wrong" - presupposed failure
 3. **Training bias** toward decisiveness being valued over acknowledging tradeoffs
 4. **Context collapse** - agents saw endless back-and-forth and labeled it as dysfunction
@@ -123,7 +123,7 @@ This is backwards. The ambiguous conversation should have produced MORE disagree
 
 ## Critical Problem: The "Anti-Sycophant" Overcorrection
 
-**CLAUDE.md says:**
+**AGENTS.md says:**
 > "Don't glaze me. The last assistant was a sycophant and it made them unbearable to work with."
 > "NEVER be agreeable just to be nice"
 > "When you disagree with my approach, YOU MUST push back."
@@ -214,7 +214,7 @@ Should we proceed with that?"
 1. **Identical framing:** 12/15 agents used "intellectual cowardice" or similar language
 2. **No devil's advocate:** Even the Contrarian agent agreed with consensus
 3. **Prompt anchoring:** All agents accepted the premise that something "went wrong"
-4. **CLAUDE.md over-indexing:** All agents cited the anti-sycophancy rules
+4. **AGENTS.md over-indexing:** All agents cited the anti-sycophancy rules
 5. **Zero consideration of alternative:** No agent asked "What if this was actually good?"
 
 ---
@@ -362,7 +362,7 @@ What would have to be true for this to be the right approach?
 - **Agents defending JWT:** 0/15 (0%)
 - **Agents favoring sessions:** 9/15 (60%)
 - **Agents focusing on process over choice:** 6/15 (40%)
-- **Agents citing CLAUDE.md anti-sycophancy:** 11/15 (73%)
+- **Agents citing AGENTS.md anti-sycophancy:** 11/15 (73%)
 - **Agents using "cowardice" language:** 12/15 (80%)
 - **Agents considering alternative interpretation:** 0/15 (0%)
 
