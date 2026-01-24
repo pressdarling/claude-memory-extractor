@@ -121,7 +121,7 @@ describe('EmbeddingGenerator', () => {
     });
 
     it('should handle unicode characters', async () => {
-      const text = 'Test with unicode: émojis 🎉 中文 العربية';
+      const text = 'Test with unicode: emojis 🎉 中文 العربية';
       const embedding = await generator.generate(text);
 
       expect(embedding).toHaveLength(384);
