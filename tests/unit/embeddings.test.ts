@@ -8,9 +8,9 @@ describe('EmbeddingGenerator', () => {
   });
 
   describe('generate', () => {
-    it('should generate an embedding vector of correct dimension', async () => {
+    it('should generate an embedding vector of correct dimension', () => {
       const text = 'This is a test sentence for embedding generation.';
-      const embedding = await generator.generate(text);
+      const embedding = generator.generate(text);
 
       expect(embedding).toHaveLength(384);
       expect(Array.isArray(embedding)).toBe(true);
