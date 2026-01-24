@@ -27,32 +27,17 @@ updates:
       - dependencies
       - npm
       - automated
-
-    rebase-strategy: auto
-
-    # Group updates by type
     groups:
-      patch-updates:  # Group patch updates (low risk, should be updated often)
-        dependency-type: all
+      # Group patch and minor production updates together
+      production-non-major:
+        dependency-type: "production"
         update-types:
           - "patch"
-        patterns:
-          - "*"
-      minor-updates: # Group minor updates (medium risk)
-        dependency-type: all
-        update-types:
           - "minor"
-        patterns:
-          - "*"
 
-      major-updates: # Group major updates separately (breaking changes, high risk)
-        dependency-type: all
+      # Group patch and minor development updates together
+      development-non-major:
+        dependency-type: "development"
         update-types:
-          - "major"
-        patterns:
-          - "*"
-
-      dev-dependencies: # Development dependencies - separate from production
-        dependency-type: development
-        patterns:
-          - "*"
+          - "patch"
+          - "minor"
